@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Cookbook to Inquiry — CER Prompt Pack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+HK:wght@400;500;700&family=Noto+Serif+HK:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0A2E36; --ink2:#0F3A44; --teal:#0E7C86; --aqua:#3FA7B5;
+    --mint:#7FD8C4; --amber:#E0A458; --coral:#D9644A;
+    --panel:#EDF3F4; --panel2:#E2ECEE; --body:#1C353D; --muted:#5E777E;
+    --paper:#FBFCFC;
+    --accent:var(--teal); --accent-soft:#0E7C8618; --accent-ink:#FFFFFF;
+    --sans:'Hanken Grotesk','Noto Sans HK',sans-serif;
+    --serif:'Fraunces','Noto Serif HK',serif;
+    --mono:'IBM Plex Mono','Noto Sans HK',monospace;
+  }
+  body[data-level="secondary"]{ --accent:var(--amber); --accent-soft:#E0A45822; --accent-ink:#0A2E36; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);color:var(--body);background:var(--paper);
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(circle at 12% -5%, #0E7C8610, transparent 38%),radial-gradient(circle at 92% 0%, #3FA7B510, transparent 32%);
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:0 22px}
+
+  .topbar{display:flex;justify-content:flex-end;padding-top:16px}
+  .langseg{display:inline-flex;background:#fff;border:1px solid var(--panel2);border-radius:999px;padding:4px;position:relative;box-shadow:0 4px 14px #0a2e360c}
+  .langseg button{position:relative;z-index:2;border:0;background:transparent;cursor:pointer;font-family:var(--sans);font-weight:700;font-size:13px;color:var(--muted);padding:6px 16px;border-radius:999px;transition:color .25s}
+  .langseg button.active{color:#fff}
+  .langseg .pill{position:absolute;z-index:1;top:4px;left:4px;height:calc(100% - 8px);border-radius:999px;background:var(--ink);transition:transform .3s,background .3s}
+
+  header{padding:22px 0 18px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);transition:color .3s}
+  body[data-level="secondary"] .kicker{color:#B97A2E}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,6vw,52px);line-height:1.06;color:var(--ink);margin:.18em 0 .35em;letter-spacing:-.01em}
+  .lede{font-size:17px;color:var(--muted);max-width:64ch}
+  .lede b{color:var(--body);font-weight:600}
+
+  .toggle-row{display:flex;align-items:center;gap:16px;margin:28px 0 6px;flex-wrap:wrap}
+  .seg{display:inline-flex;background:#fff;border:1px solid var(--panel2);border-radius:999px;padding:5px;position:relative;box-shadow:0 6px 20px #0a2e360e}
+  .seg button{position:relative;z-index:2;border:0;background:transparent;cursor:pointer;font-family:var(--sans);font-weight:700;font-size:15px;color:var(--muted);padding:10px 26px;border-radius:999px;transition:color .25s}
+  .seg button.active{color:var(--accent-ink)}
+  .seg .pill{position:absolute;z-index:1;top:5px;left:5px;height:calc(100% - 10px);border-radius:999px;background:var(--accent);transition:transform .32s cubic-bezier(.65,.05,.36,1),background .3s}
+  .toggle-hint{font-size:13.5px;color:var(--muted)}
+  .toggle-hint b{color:var(--accent);font-weight:700;transition:color .3s}
+  body[data-level="secondary"] .toggle-hint b{color:#B97A2E}
+
+  .setup{background:#fff;border:1px solid var(--panel2);border-radius:16px;padding:18px 20px;margin:26px 0 6px;box-shadow:0 8px 26px #0a2e3608}
+  .setup-head{font-weight:700;font-size:15px;color:var(--ink);margin-bottom:14px}
+  .setup-head .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:13px;font-family:var(--serif);margin-right:8px;transition:background .3s}
+  .setup-head span{font-weight:500;color:var(--muted);font-size:13px}
+  .controls{display:flex;flex-wrap:wrap;gap:13px 18px}
+  .ctrl{display:flex;flex-direction:column;gap:5px}
+  .ctrl.wide{flex:1 1 100%}
+  .ctrl label{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .ctrl select,.ctrl input{font-family:var(--sans);font-size:14.5px;color:var(--body);background:var(--paper);border:1.5px solid var(--panel2);border-radius:9px;padding:9px 12px;outline:none;transition:border-color .2s,box-shadow .2s}
+  .ctrl select{cursor:pointer;min-width:130px}
+  .ctrl input.short{max-width:120px}
+  .ctrl input.wideinput{width:100%}
+  .mix3{display:flex;gap:16px;flex-wrap:wrap;margin-top:2px}
+  .mix3 .m{display:flex;flex-direction:column;gap:4px}
+  .mix3 .sub{font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+  .mix3 input{max-width:108px}
+  .ctrl select:focus,.ctrl input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 8px}
+  .how .step{background:#fff;border:1px solid var(--panel2);border-radius:14px;padding:16px 18px}
+  .how .num{font-family:var(--serif);font-weight:700;font-size:15px;color:#fff;background:var(--accent);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;margin-bottom:9px;transition:background .3s}
+  .how h3{font-size:14.5px;color:var(--ink);margin-bottom:2px;font-weight:700}
+  .how p{font-size:13px;color:var(--muted);line-height:1.45}
+
+  .dq{margin:26px 0 6px;background:var(--accent-soft);border-radius:14px;padding:16px 20px;border-left:4px solid var(--accent);transition:.3s}
+  .dq span{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  body[data-level="secondary"] .dq span{color:#B97A2E}
+  .dq p{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink);margin-top:3px;line-height:1.4}
+
+  section.prompts{padding:14px 0 10px}
+  .card{background:#fff;border:1px solid var(--panel2);border-radius:18px;margin:22px 0;overflow:hidden;box-shadow:0 10px 34px #0a2e360a;transition:box-shadow .25s}
+  .card:hover{box-shadow:0 16px 44px #0a2e3614}
+  .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 22px 14px;border-bottom:1px solid var(--panel)}
+  .card-head .meta{flex:1}
+  .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent);padding:4px 11px;border-radius:6px;transition:background .3s}
+  .card-head h2{font-family:var(--serif);font-weight:600;font-size:21px;color:var(--ink);margin:9px 0 3px}
+  .card-head p{font-size:13.5px;color:var(--muted);max-width:62ch}
+  .copy{flex-shrink:0;display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:var(--sans);font-weight:700;font-size:13.5px;color:var(--accent-ink);background:var(--accent);border:0;padding:10px 16px;border-radius:10px;transition:transform .12s,background .3s;white-space:nowrap}
+  .copy:hover{transform:translateY(-1px)}
+  .copy.done{background:var(--ink)!important;color:#fff!important}
+  .copy svg{width:15px;height:15px}
+  pre{font-family:var(--mono);font-size:13px;line-height:1.62;color:#22424B;background:#F7FAFA;margin:0;padding:20px 22px;white-space:pre-wrap;word-wrap:break-word}
+  pre .fill{background:var(--accent-soft);color:var(--ink);border-radius:4px;padding:0 4px;font-weight:600}
+  pre .fill.empty{font-style:italic;font-weight:500;opacity:.9}
+
+  .note{font-size:13px;color:var(--muted);margin:2px 4px 0;display:flex;gap:8px;align-items:flex-start}
+  .note svg{width:15px;height:15px;flex-shrink:0;margin-top:2px;color:var(--accent)}
+
+  footer{margin-top:34px;padding:26px 0 60px;border-top:1px solid var(--panel2);font-size:12.5px;color:var(--muted);line-height:1.7}
+  footer b{color:var(--body)}
+
+  @media(max-width:640px){
+    .how{grid-template-columns:1fr}
+    .card-head{flex-direction:column}
+    .copy{align-self:flex-start}
+    header{padding:16px 0 14px}
+    .ctrl{flex:1 1 100%}
+  }
+  .fade{opacity:0;transform:translateY(10px);animation:rise .6s ease forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+</style>
+</head>
+<body data-level="primary">
+<div class="wrap">
+
+  <div class="topbar fade">
+    <div class="langseg" id="langseg">
+      <span class="pill" id="langpill"></span>
+      <button class="active" data-lang="en">English</button>
+      <button data-lang="zh">繁體中文</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="kicker fade" id="kicker"></div>
+    <h1 class="fade" id="h1" style="animation-delay:.05s"></h1>
+    <p class="lede fade" id="lede" style="animation-delay:.1s"></p>
+
+    <div class="toggle-row fade" style="animation-delay:.15s">
+      <div class="seg" id="seg">
+        <span class="pill" id="pill"></span>
+        <button class="active" data-lvl="primary" id="btnPrimary"></button>
+        <button data-lvl="secondary" id="btnSecondary"></button>
+      </div>
+      <div class="toggle-hint" id="toggleHint"></div>
+    </div>
+  </header>
+
+  <div class="setup fade" style="animation-delay:.18s">
+    <div class="setup-head" id="setupHead"></div>
+    <div class="controls" id="controls"></div>
+  </div>
+
+  <div class="how fade" id="how" style="animation-delay:.22s"></div>
+
+  <div class="dq fade" style="animation-delay:.26s">
+    <span id="dqLabel"></span>
+    <p id="dqText"></p>
+  </div>
+
+  <section class="prompts">
+    <div class="card fade" style="animation-delay:.3s">
+      <div class="card-head">
+        <div class="meta">
+          <span class="tag" id="tagA"></span>
+          <h2 id="titleA"></h2>
+          <p id="descA"></p>
+        </div>
+        <button class="copy" data-target="promptA">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span></span>
+        </button>
+      </div>
+      <pre id="promptA"></pre>
+    </div>
+
+    <p class="note fade" style="animation-delay:.32s">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5h.01"/></svg>
+      <span id="noteA"></span>
+    </p>
+
+    <div class="card fade" style="animation-delay:.36s">
+      <div class="card-head">
+        <div class="meta">
+          <span class="tag" id="tagB"></span>
+          <h2 id="titleB"></h2>
+          <p id="descB"></p>
+        </div>
+        <button class="copy" data-target="promptB">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span></span>
+        </button>
+      </div>
+      <pre id="promptB"></pre>
+    </div>
+
+    <p class="note fade" style="animation-delay:.38s">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+      <span id="noteB"></span>
+    </p>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+/* ============ UI STRINGS ============ */
+const UI = {
+  en: {
+    title:"From Cookbook to Inquiry — CER Prompt Pack",
+    kicker:"Workshop prompt pack · Copy &amp; paste",
+    h1:"From Cookbook to Inquiry",
+    lede:`Two prompts that upgrade a flat textbook lab so it <b>trains scientific inquiry</b> — then stress-test it on a simulated version of your class. Both levels use <b>Claim–Evidence–Reasoning</b> to make the thinking visible, scaled to each level's demand. Set your class, copy, paste into Gemini.`,
+    primary:"Primary", secondary:"Secondary",
+    hintPre:"Showing prompts tuned for ", hintSuf:"",
+    setupHead:`<span class="n">1</span>Set up your class <span>— your choices fill into the prompts automatically</span>`,
+    how:[["2","Upload your page","Open Gemini and upload the textbook worksheet you already use."],
+         ["3","Copy Prompt A","It diagnoses the gaps and rebuilds the sheet to train inquiry. Read the before/after."],
+         ["4","Copy Prompt B","It simulates your class on both versions and audits the sheet for weak spots."]],
+    dqLabel:"Worked example anchor",
+    dqText:"“We have a glass of muddy river water. How can we make it clean enough to be useful — and how do we know it worked?”",
+    tagA:"Prompt A · Transform", titleA:"Upgrade my worksheet to train inquiry",
+    tagB:"Prompt B · Simulate", titleB:"Test it on my class",
+    noteA:`The <span style="background:var(--accent-soft);border-radius:4px;padding:0 4px;font-weight:600">highlighted</span> values come from your setup above. Keep the procedure and apparatus from your real lesson — this rebuilds the thinking, not the experiment.`,
+    noteB:`The simulation reproduces the misconceptions you give it — treat it as a cheap first-pass stress test, not validation. The real test is your classroom.`,
+    copy:"Copy", copied:"Copied!",
+    mixSubs:["Stronger","Middle","Weaker"],
+    footer:`<b>Why this is curriculum-aligned.</b> Separating mixtures sits in Strand 2 “Matter, Energy &amp; Changes” at primary, and in Unit 5 “Earth &amp; Space” §5.4 (with Unit 8 §8.2) at junior secondary. We use Claim–Evidence–Reasoning at both levels to make reasoning visible — the secondary curriculum expects evidence-based scientific argumentation, and the primary curriculum's Science Inquiry Process asks for the same evidence-based explanation.<br><br>Built for the “From Cookbook to Inquiry” teacher sharing. Prompts are starting points — verify all AI output and keep the hands-on lab real (§2.5).`
+  },
+  zh: {
+    title:"從食譜到探究 — CER 提示套裝",
+    kicker:"工作坊提示套裝 · 複製貼上",
+    h1:"從食譜到探究",
+    lede:`兩個提示，把死板的教科書實驗升級成能<b>訓練科學探究</b>的工作紙——再用<b>模擬的班級</b>替它做壓力測試。兩個學階都用<b>主張—證據—推理</b>把思考顯現出來，並按各學階要求調整深度。設定你的班級，複製，貼到 Gemini。`,
+    primary:"小學", secondary:"中學",
+    hintPre:"正在顯示為 ", hintSuf:" 而設的提示",
+    setupHead:`<span class="n">1</span>設定你的班級 <span>— 你的選擇會自動填入下方提示</span>`,
+    how:[["2","上載你的頁面","開啟 Gemini，上載你正在使用的教科書工作紙。"],
+         ["3","複製提示 A","它會診斷不足之處，並重建工作紙以訓練探究。閱讀「修改前／後」對照。"],
+         ["4","複製提示 B","它會用你的班級模擬兩個版本，並審視工作紙的弱點。"]],
+    dqLabel:"示範主題",
+    dqText:"「我們有一杯混濁的河水。怎樣才能把它淨化到可用的程度——又怎樣知道是否成功？」",
+    tagA:"提示 A · 改造", titleA:"把工作紙升級以訓練探究",
+    tagB:"提示 B · 模擬", titleB:"用我的班級測試它",
+    noteA:`上方設定產生的數值會以<span style="background:var(--accent-soft);border-radius:4px;padding:0 4px;font-weight:600">高亮</span>顯示。請保留你實際課堂的步驟和儀器——這是重建「思考」，不是重建「實驗」。`,
+    noteB:`模擬只會重現你提供的迷思概念——把它當作便宜的初步壓力測試，而非驗證。真正的測試是你的課堂。`,
+    copy:"複製", copied:"已複製！",
+    mixSubs:["較強","中等","較弱"],
+    footer:`<b>為何對應課程。</b>「分離混合物」在小學屬第二學習範疇「物質、能量與變化」；在初中屬第 5 單元「地球與太空」§5.4（並見第 8 單元 §8.2）。我們在兩個學階都以「主張—證據—推理」把推理顯現出來——中學課程要求以證據為本的科學論證，小學課程的「科學探究過程」同樣要求以證據為本的解釋。<br><br>為「從食譜到探究」教師分享而製作。提示只是起點——請核實所有 AI 輸出，並保持親手實驗（§2.5）。`
+  }
+};
+
+/* ============ FIELDS ============ */
+const FIELDS = {
+  en:{
+    primary:[
+      {key:'grade',label:'Grade',type:'select',options:['P.5','P.6']},
+      {key:'medium',label:'Medium',type:'select',options:['English','Chinese']},
+      {key:'minutes',label:'Lesson length (min)',type:'text',cls:'short',value:'40'},
+      {key:'mix',label:'Class mix · for Prompt B',type:'mix3',wide:true,copyLabel:'stronger / middle / weaker %'},
+      {key:'misc',label:'Extra misconceptions (optional)',type:'text',cls:'wideinput',wide:true,placeholder:'e.g. “filtering makes the water safe to drink”',copyLabel:'add your own'},
+    ],
+    secondary:[
+      {key:'grade',label:'Grade',type:'select',options:['S1','S2']},
+      {key:'medium',label:'Medium',type:'select',options:['EMI','CMI']},
+      {key:'minutes',label:'Lesson length (min)',type:'text',cls:'short',value:'70'},
+      {key:'mix',label:'Class mix · for Prompt B',type:'mix3',wide:true,copyLabel:'stronger / middle / weaker %'},
+      {key:'reading',label:'Reading / English level · for Prompt B',type:'text',cls:'wideinput',wide:true,placeholder:'e.g. can read simple sentences with support',copyLabel:'reading level'},
+      {key:'misc',label:'Extra misconceptions (optional)',type:'text',cls:'wideinput',wide:true,placeholder:'add your own',copyLabel:'add your own'},
+    ]
+  },
+  zh:{
+    primary:[
+      {key:'grade',label:'年級',type:'select',options:['小五','小六']},
+      {key:'medium',label:'教學語言',type:'select',options:['英文','中文']},
+      {key:'minutes',label:'課堂長度（分鐘）',type:'text',cls:'short',value:'40'},
+      {key:'mix',label:'班級組成 · 用於提示 B',type:'mix3',wide:true,copyLabel:'較強／中等／較弱 %'},
+      {key:'misc',label:'其他常見迷思概念（可選）',type:'text',cls:'wideinput',wide:true,placeholder:'例如「過濾就能令水可以飲用」',copyLabel:'自行補充'},
+    ],
+    secondary:[
+      {key:'grade',label:'年級',type:'select',options:['中一','中二']},
+      {key:'medium',label:'教學語言',type:'select',options:['EMI','CMI']},
+      {key:'minutes',label:'課堂長度（分鐘）',type:'text',cls:'short',value:'70'},
+      {key:'mix',label:'班級組成 · 用於提示 B',type:'mix3',wide:true,copyLabel:'較強／中等／較弱 %'},
+      {key:'reading',label:'閱讀／英文水平 · 用於提示 B',type:'text',cls:'wideinput',wide:true,placeholder:'例如「能在支援下閱讀簡單句子」',copyLabel:'閱讀水平'},
+      {key:'misc',label:'其他常見迷思概念（可選）',type:'text',cls:'wideinput',wide:true,placeholder:'自行補充',copyLabel:'自行補充'},
+    ]
+  }
+};
+
+/* ============ PROMPTS ============ */
+const DATA = {
+ en:{
+  primary:{
+    name:"Primary (P.5–P.6)",
+    descA:"Trains scientific inquiry with Claim–Evidence–Reasoning as the backbone (in kid-friendly words). The reasoning “why” must be written in the pupil's own words — not circled.",
+    descB:"Simulates upper-primary pupils on both versions, splits science vs language failures, and flags any reasoning a pupil could complete by guessing.",
+    promptA:
+`You are an experienced Hong Kong primary science curriculum designer.
+
+I have uploaded my CURRENT textbook worksheet/page. Do NOT replace it with a brand-new lab. UPGRADE it so it trains scientific inquiry — pupils ask a question, gather their own evidence, and explain their answer using that evidence. Use Claim–Evidence–Reasoning (CER) as the backbone, in simple pupil-friendly words. (CER is a research-based framework; the HK primary curriculum doesn't name it, but asks for the same evidence-based explanation in its Science Inquiry Process.)
+
+MY CLASS: {{grade}} · {{medium}} medium · lesson {{minutes}} min.
+
+Keep the FULL inquiry shape — most textbook sheets only do the middle step (follow procedure, record data) and skip the thinking before and after:
+• PRE-LAB — turn any pre-printed conclusion into a question the pupil answers, and ask for a prediction ("I think ___ because ___").
+• DURING-LAB — keep the original procedure; pupils collect and record their own evidence; add a quick "is this enough to be sure?" check.
+• POST-LAB — Claim–Evidence–Reasoning in kid words:
+   – WHAT I FOUND OUT  (Claim: answers the question)
+   – WHAT I SAW  (Evidence: their own observation / data)
+   – WHY — USING WHAT I KNOW  (Reasoning: links the evidence to what they know)
+   …plus one "a classmate says…" prompt and a quick "what would I do better next time?" reflection.
+
+DESIGN RULES — follow these exactly:
+1. THE "WHY" MUST BE WRITTEN, NOT GUESSED. The reasoning (WHY — using what I know, and the reply to the classmate) must be answered in the pupil's OWN words or drawing — NEVER a circle / pick-one choice. Word banks and fill-in-one-word are allowed for the claim and evidence only, never for the reasoning.
+2. NO FORCED VARIABLES. Don't add "independent / dependent variable" language unless pupils genuinely change one thing and compare. A simple before-and-after of one process is not a fair test — just use "what we look at" and "what we keep the same".
+3. EVIDENCE MUST FIT THE QUESTION. Only record/measure things that help answer the question. No number that doesn't matter to the conclusion.
+4. CHECK CONSISTENCY. Any rating scale or picture must define every option a pupil could choose, and no word may appear in BOTH a word bank and a circle-choice.
+5. SAFE. If any step uses heat, chemicals or sharp tools, write clear safety instructions and make risky steps (e.g. heating) a teacher demonstration, not pupils by hand.
+6. KEEP IT SHORT. Simple language, large answer spaces, few new words (define each); it must fit {{minutes}} min — tell me what to DROP if it doesn't.
+
+COGNITIVE CEILING: pupils match ONE method to ONE problem; evidence is what they can SEE; no calculations.
+
+STEP 1 — DIAGNOSE the uploaded sheet. In a short table, mark where it is cognitively flat using these 5 tells and name the missing piece: (1) conclusion pre-printed / no claim to make; (2) only recall or labelling; (3) data pre-shaped, no "is this enough?" check; (4) no reasoning ("why") step; (5) nothing to predict or argue.
+
+STEP 2 — TRANSFORM it surgically: keep the procedure & content, add the missing pre-lab / evidence-check / CER thinking, and follow every design rule above.
+
+STEP 3 — OUTPUT two columns: "ORIGINAL item" | "UPGRADED item" so I can SEE what changed. Then give the full clean upgraded worksheet, print-ready, with clear Pre-lab / During-lab / Post-lab sections.
+
+At the end (teacher only): the inquiry skills this version trains, key words pupils should use, a one-line model answer (claim + evidence + reasoning), and anything I should DROP to make room.
+
+Then ask me what to adjust.`,
+    promptB:
+`You simulate a real Hong Kong upper-primary science class to test whether a worksheet upgrade actually trains scientific inquiry better.
+
+MY CLASS: {{grade}} · {{medium}} medium · class mix: {{mix}}. Writing level: short sentences; weaker pupils write 2–4 words. Common mistakes here: "the water looks clear so it is clean / safe to drink"; gives a conclusion but NO evidence; the "why" just repeats the conclusion. {{misc}}
+
+I will paste the ORIGINAL worksheet and the UPGRADED worksheet.
+1. SIMULATE three pupils (stronger / middle / weaker) answering the prediction, evidence and CER (claim–evidence–reasoning) items on BOTH versions. Show the real mistakes above — weaker pupils may leave the "why" blank. Do NOT write perfect answers.
+2. COMPARE: did the upgrade pull more inquiry thinking (predicting, using evidence, explaining why), or just confuse them? Where did the weaker pupil still write nothing?
+3. CAUSE OF EACH BREAKDOWN: SCIENCE (didn't understand) or LANGUAGE (understood but couldn't write it in {{medium}})?
+4. CHECK THE SHEET ITSELF and flag: a reasoning / "why" step a pupil could finish by circling or guessing instead of writing; any blank fillable by guessing without understanding; a measurement that doesn't matter to the question; a rating scale that misses an option; an unsafe step; more than fits {{minutes}} min; reading level too hard for the weaker pupils.
+5. RECOMMEND one concrete fix per breakdown or fault.
+Always end: "Which fixes shall I apply?"
+
+Be specific and honest. Finding weak spots is the point, not praise.`
+  },
+  secondary:{
+    name:"Secondary (S1–S2)",
+    descA:"Trains inquiry skills and builds to a WRITTEN CER argument — with guardrails against fake variables, useless measurements, and circle-to-guess reasoning.",
+    descB:"Simulates your class on both versions, splits science vs language failures, and audits the sheet for design faults (fake variables, guessable reasoning, unsafe steps).",
+    promptA:
+`You are an experienced Hong Kong junior-secondary science curriculum designer familiar with the Science (S1–3) Curriculum Framework (CDC 2025).
+
+I have uploaded my CURRENT textbook worksheet/page. Do NOT replace it with a brand-new lab. UPGRADE it so it trains scientific-inquiry skills and ends in a Claim–Evidence–Reasoning argument, while keeping its procedure, apparatus and content, so it still fits my real lesson.
+
+MY CLASS: {{grade}} · {{medium}} · lesson {{minutes}} min · mixed ability.
+
+CER: Claim answers the question; Evidence = qualitative observations or quantitative data; Reasoning = a scientific-principle justification of why the evidence supports the claim.
+
+DESIGN RULES — follow these exactly:
+1. THE REASONING MUST BE WRITTEN, NOT GUESSED. The Reasoning step, and the reply to the counter-claim, must be answered in the student's OWN words — NEVER circle-one / multiple-choice. Fill-in-the-blank and word banks are allowed for the Claim and Evidence only, never for the Reasoning. The most important "why" must be a full sentence the student writes.
+2. INVESTIGATION TYPE FIRST. Only use "independent / dependent / controlled variable" language if the practical genuinely changes one factor across two or more conditions (a fair test). A single before-and-after of ONE process is NOT a fair test — do not invent an independent variable; frame it as an evaluative investigation ("what we observe / what we measure / what we keep the same"). If real variables would make it stronger, PROPOSE redesigning it into a true comparison and flag this to me — don't silently force it.
+3. EVIDENCE MUST EARN ITS PLACE. Every observation or measurement must help answer the driving question. Do NOT add a quantitative measure that doesn't bear on the claim (e.g. timing filtration speed when the question is about purity). If a number doesn't serve the question, drop it or state plainly what it does and does NOT tell us.
+4. LOOP BACK THE PREDICTION. If the pre-lab asks for a prediction, the post-lab MUST ask "was your prediction right?" so the prediction does real inquiry work.
+5. CONSISTENCY & SAFETY. A rating scale must define every value a student could pick; a counter-claim must be answerable from the data on the sheet. If any added step uses heat, chemicals or sharp tools, give explicit safety instructions and make risky steps (e.g. heating glass) a teacher demonstration, not students by hand.
+
+COGNITIVE CEILING: students follow/plan a method, collect qualitative (and quantitative only where it serves the question) evidence, and reason about a method's LIMIT (e.g. filtration removes insoluble solids but NOT dissolved salt → distillation). Link where relevant to Unit 5 §5.4 and Unit 8 §8.2 (filtration as a physical change).
+
+STEP 1 — DIAGNOSE the uploaded sheet. In a table, mark where it is cognitively flat using these 5 tells: (1) conclusion pre-printed / no claim to make; (2) only recall or labelling; (3) data pre-shaped, no sufficiency judgement; (4) no reasoning step; (5) nothing to argue about. Name the missing CER element for each.
+
+STEP 2 — TRANSFORM it surgically. Keep the procedure & content, but: turn any given conclusion into a driving question; re-open the data as EVIDENCE with an "is this enough?" check; add the missing REASONING as a written explanation; add ONE counter-claim answerable from the data; keep a Pre-lab / During-lab / Post-lab shape within the lesson time.
+
+STEP 3 — OUTPUT two columns: "ORIGINAL item" | "UPGRADED item" so I can SEE what changed and why. Then give the full clean upgraded worksheet, print-ready.
+
+At the end (teacher only): the inquiry skills this version trains; the key terms students must use (keep NEW {{medium}} vocabulary to a minimum and define each); a one-line model CER answer; and anything I should DROP to fit the time.
+
+Then ask me what to adjust.`,
+    promptB:
+`You simulate a real Hong Kong junior-secondary science class to test whether a worksheet upgrade actually trains scientific inquiry.
+
+MY CLASS: {{grade}} · {{medium}} · class mix: {{mix}}. Reading / English level: {{reading}}. Known misconceptions here: "filtration removes dissolved salt / makes water pure"; "clear water = clean = drinkable"; citing "it looks clear" as sufficient evidence with no measurement; reasoning that restates the claim instead of linking pore size to particle size. {{misc}}
+
+I will paste the ORIGINAL worksheet and the UPGRADED worksheet.
+1. SIMULATE three students (higher / middle / lower) answering the pre-lab, data and CER items on BOTH versions. Show the real errors above — vague claims, missing reasoning, language slips. Do NOT idealise.
+2. COMPARE: did the upgrade pull more inquiry thinking, or just add confusion? Where did the lower student still write nothing?
+3. CAUSE OF EACH BREAKDOWN: SCIENCE (didn't understand) or LANGUAGE (understood but couldn't express it in {{medium}})?
+4. AUDIT THE SHEET ITSELF and flag any of these design faults:
+   • a Reasoning step a student could complete by circling / guessing instead of writing it themselves;
+   • a variable labelled "independent" that isn't actually manipulated (not a real fair test);
+   • a measurement that doesn't help answer the driving question;
+   • a prediction that is never checked again after the experiment;
+   • a rating scale or reference card that is internally inconsistent (e.g. a missing value);
+   • an unsafe step (e.g. students heating glass by hand);
+   • more content than the lesson time allows.
+5. RECOMMEND one concrete edit per breakdown or fault.
+Always end: "Which fixes shall I apply?"
+
+Be specific and unflattering. Finding weaknesses is the point.`
+  }
+ },
+ zh:{
+  primary:{
+    name:"小學（小五至小六）",
+    descA:"以「主張—證據—推理」為主軸訓練科學探究（用淺白字眼）。「為甚麼」的推理必須由學生自己寫，不能用圈選。",
+    descB:"用兩個版本模擬高小學生，分辨「科學」與「語言」的失誤，並標示任何可靠猜完成的推理。",
+    promptA:
+`你是一位經驗豐富的香港小學科學課程設計師。
+
+我已上載我「現有」的教科書工作紙／頁面。請「不要」用全新的實驗取代它。請將它「升級」，使它能訓練科學探究——讓學生提出問題、自行搜集證據，並運用證據解釋他們的答案。以「主張—證據—推理」（Claim–Evidence–Reasoning，CER）作為主軸，並用淺白、適合小學生的字眼。（CER 是一個有研究基礎的框架；香港小學課程沒有採用這個名稱，但其「科學探究過程」同樣要求以證據為本的解釋。）
+
+我的班級：{{grade}} · 以{{medium}}授課 · 課堂 {{minutes}} 分鐘。
+
+保留「完整」的探究流程——大部分教科書工作紙只做中間一步（跟着步驟、記錄數據），而略去前後的思考：
+• 實驗前——把任何預先寫好的結論改成一個讓學生回答的問題，並要求作出預測（「我認為＿＿，因為＿＿」）。
+• 實驗中——保留原有步驟；學生自行搜集並記錄證據；加入一個快速的「這些證據足夠嗎？」檢查。
+• 實驗後——以淺白字眼呈現「主張—證據—推理」：
+   – 我發現了甚麼（主張：回答問題）
+   – 我看到甚麼（證據：他們自己的觀察／數據）
+   – 為甚麼——用我所知道的（推理：把證據連繫到他們已有的知識）
+   ……再加一條「有同學說……」的題目，以及一個簡短的「下次我會怎樣做得更好？」反思。
+
+設計規則——請嚴格遵守：
+1. 「為甚麼」必須由學生書寫，不能靠猜。推理部分（「為甚麼——用我所知道的」，以及回應同學的部分）必須由學生用「自己的文字或圖畫」作答——「絕不」用圈出／選擇形式。詞庫和填一個字只可用於主張和證據，絕不用於推理。
+2. 不要硬加變項。除非學生真的改變某一項並作比較，否則不要加入「自變項／應變項」的字眼。單一過程的「前後對比」並不是公平測試——只需用「我們觀察甚麼」和「我們保持不變的是甚麼」。
+3. 證據要切合問題。只讓學生記錄／量度有助回答問題的東西。不要加入與結論無關的數字。
+4. 檢查一致性。任何評分等級或圖示都必須涵蓋學生可能選的每一個選項；同一個詞不可同時出現在詞庫和圈選題中。
+5. 安全。若任何步驟涉及加熱、化學品或利器，請寫出清晰的安全指示，並把有風險的步驟（例如加熱）設為教師示範，而非由學生親手進行。
+6. 保持簡短。淺白的語言、足夠的作答空間、少量新詞（每個都要解釋）；而且必須能在 {{minutes}} 分鐘內完成——若不能，請告訴我應刪減甚麼。
+
+認知上限：學生把「一種方法」對應「一個問題」；證據是他們能「看見」的；不涉及計算。
+
+步驟一——對照探究流程「診斷」上載的工作紙。用一個簡短表格指出它在哪裡思考不足，並指出欠缺了哪一部分：(1) 結論已預先寫好／沒有主張可作；(2) 只有背誦或標籤；(3) 數據欄已預設好，沒有「這些足夠嗎？」的判斷；(4) 沒有推理（「為甚麼」）一步；(5) 沒有可預測或可討論的地方。
+
+步驟二——「外科手術式」地改造：保留原有步驟和內容，加入欠缺的實驗前／證據檢查／CER 思考，並遵守以上每一條設計規則。
+
+步驟三——以兩欄輸出：「原本項目」｜「升級後項目」，讓我「看到」改了甚麼。然後給我完整、可直接列印的升級工作紙，並清楚分為實驗前／實驗中／實驗後。
+
+最後（只給教師）：這個版本所訓練的探究技能、學生應使用的關鍵詞、一句示範答案（主張＋證據＋推理），以及為騰出時間我應刪減甚麼。
+
+然後問我想調整甚麼。`,
+    promptB:
+`你要模擬一個真實的香港高小科學課堂，以測試工作紙升級後是否真的能更好地訓練科學探究。
+
+我的班級：{{grade}} · 以{{medium}}授課 · 班級組成：{{mix}}。書寫水平：短句；較弱的學生只寫 2–4 個字。這裏常見的錯誤：「水看起來清就代表乾淨／可以飲用」；給了結論卻「沒有」證據；「為甚麼」只是重複結論。{{misc}}
+
+我會貼上「原本」的工作紙和「升級後」的工作紙。
+1. 模擬三位學生（較強／中等／較弱）在「兩個版本」上回答預測、證據和 CER（主張—證據—推理）題目。要呈現上述真實錯誤——較弱的學生可能把「為甚麼」留空。「不要」寫出完美答案。
+2. 比較：升級後是否帶出更多探究思考（作預測、運用證據、解釋原因），還是只令他們更混亂？較弱的學生在哪裏仍然甚麼都寫不出？
+3. 每個問題的成因：是「科學」（不明白），還是「語言」（明白但未能以{{medium}}書寫）？
+4. 檢查工作紙「本身」，指出：學生可以靠圈／猜而不用書寫就完成的推理／「為甚麼」題目；任何靠猜就能填、卻不代表理解的空格；與問題無關的量度；漏了選項的評分等級；不安全的步驟；超出 {{minutes}} 分鐘的內容；對較弱學生而言過深的閱讀水平。
+5. 每個問題或缺失，建議一項具體修改。
+最後必定以這句作結：「我應採用哪些修改？」
+
+要具體、要坦白。找出弱點才是重點，不是讚美。`
+  },
+  secondary:{
+    name:"中學（中一至中二）",
+    descA:"訓練探究技能並以書面 CER 論證作結——附帶防護規則，避免硬加假變項、無關量度，或可靠猜的推理。",
+    descB:"用兩個版本模擬你的班級，分辨科學與語言失誤，並審視工作紙的設計缺失（假變項、可猜的推理、不安全步驟）。",
+    promptA:
+`你是一位經驗豐富、熟悉《科學（中一至中三）課程框架》（課程發展議會，2025）的香港初中科學課程設計師。
+
+我已上載我「現有」的教科書工作紙／頁面。請「不要」用全新的實驗取代它。請將它「升級」，使它能訓練科學探究技能，並以「主張—證據—推理」（Claim–Evidence–Reasoning，CER）論證作結，同時保留原有的步驟、儀器和內容，使它仍能配合我的實際課堂。
+
+我的班級：{{grade}} · {{medium}} · 課堂 {{minutes}} 分鐘 · 能力混合。
+
+「主張—證據—推理」（CER）：主張＝回答問題的句子；證據＝定性觀察或定量數據；推理＝以科學原理說明證據為何支持該主張。
+
+設計規則——請嚴格遵守：
+1. 推理必須由學生書寫，不能靠猜。推理部分以及回應反方主張的部分，必須由學生用「自己的文字」作答——「絕不」用圈一個／選擇形式。填空和詞庫只可用於主張和證據，絕不用於推理。最重要的那個「為甚麼」必須是學生親自寫出的完整句子。
+2. 先判斷探究類型。只有當實驗真的在兩個或以上條件下改變「一個」因素（公平測試）時，才使用「自變項／應變項／控制變項」的字眼。單一過程的「前後對比」並「不是」公平測試——不要硬加自變項；應把它定為評估式探究（「我們觀察甚麼／量度甚麼／保持甚麼不變」）。若加入真正的變項能令它更完整，請「建議」把它重新設計成真正的比較並告訴我——不要不聲不響地硬加。
+3. 證據必須切合用途。每一項觀察或量度都必須有助回答主導問題。「不要」加入與主張無關的定量量度（例如問題是關於水的純淨度，卻去量度過濾速度的時間）。若某個數字對問題沒有幫助，就刪去，或清楚說明它說明了甚麼、不能說明甚麼。
+4. 讓預測前後呼應。若實驗前要求學生作預測，實驗後就「必須」問「你的預測對嗎？」，使預測發揮真正的探究作用。
+5. 一致性與安全。評分等級必須涵蓋學生可能選的每一個數值；反方主張必須可用工作紙上的數據回應。若任何加入的步驟涉及加熱、化學品或利器，請給出清晰的安全指示，並把有風險的步驟（例如加熱玻璃器皿）設為教師示範，而非由學生親手進行。
+
+認知上限：學生跟隨或設計一個方法，搜集定性證據（只有在有助回答問題時才加入定量），並就方法的「限制」推理（例如過濾能除去不溶固體，但「不能」除去溶解的鹽→需用蒸餾）。在合適處連繫第 5 單元 §5.4 及第 8 單元 §8.2（過濾屬物理變化）。
+
+步驟一——「診斷」上載的工作紙。用一個表格，按以下 5 個徵兆指出它在哪裡思考不足：(1) 結論已預先寫好／沒有主張可作；(2) 只有背誦或標籤；(3) 數據已預設好，沒有充分性的判斷；(4) 沒有推理一步；(5) 沒有可討論的地方。並為每項指出欠缺了 CER 的哪一部分。
+
+步驟二——「外科手術式」地改造：保留步驟和內容，但：把任何預設結論改成一個學生須回答的主導問題；把數據欄重新打開為「證據」並加入「這些足夠嗎？」檢查；以書面解釋形式加入欠缺的「推理」；加入「一個」可用數據回應的反方主張；保持實驗前／實驗中／實驗後的結構，並在課堂時間內完成。
+
+步驟三——以兩欄輸出：「原本項目」｜「升級後項目」，讓我「看到」改了甚麼、為甚麼。然後給我完整、可直接列印的升級工作紙。
+
+最後（只給教師）：這個版本所訓練的探究技能；學生必須使用的關鍵詞（盡量減少新的{{medium}}詞彙，每個都要解釋）；一句示範 CER 答案；以及為遷就時間我應刪減甚麼。
+
+然後問我想調整甚麼。`,
+    promptB:
+`你要模擬一個真實的香港初中科學課堂，以測試工作紙升級後是否真的能訓練科學探究。
+
+我的班級：{{grade}} · {{medium}} · 班級組成：{{mix}}。閱讀／英文水平：{{reading}}。這裏常見的迷思概念：「過濾能除去溶解的鹽／使水變純」；「水清＝乾淨＝可飲用」；以「看起來很清」當作足夠證據而沒有量度；推理只是重複主張，而沒有把孔隙大小與粒子大小連繫起來。{{misc}}
+
+我會貼上「原本」的工作紙和「升級後」的工作紙。
+1. 模擬三位學生（較強／中等／較弱）在「兩個版本」上回答實驗前、數據和 CER 題目。要呈現上述真實錯誤——含糊的主張、欠缺的推理、語言上的失誤。「不要」美化。
+2. 比較：升級後是否帶出更多探究思考，還是只增加混亂？較弱的學生在哪裏仍然甚麼都寫不出？
+3. 每個問題的成因：是「科學」（不明白），還是「語言」（明白但未能以{{medium}}表達）？
+4. 「審視工作紙本身」，指出以下任何設計缺失：
+   • 學生可以靠圈／猜而不用自己書寫就完成的推理一步；
+   • 被標示為「自變項」但其實沒有被操縱的變項（並非真正的公平測試）；
+   • 對回答主導問題沒有幫助的量度；
+   • 實驗後從未再檢視的預測；
+   • 內部不一致的評分等級或參考卡（例如漏了某個數值）；
+   • 不安全的步驟（例如學生親手加熱玻璃器皿）；
+   • 超出課堂時間的內容。
+5. 每個問題或缺失，建議一項具體修改。
+最後必定以這句作結：「我應採用哪些修改？」
+
+要具體、要直接。找出弱點才是重點。`
+  }
+ }
+};
+
+/* ============ STATE ============ */
+const STATE = { lang:'en', level:'primary' };
+const VALS = {};
+for(const lang in FIELDS){ VALS[lang]={};
+  for(const lvl in FIELDS[lang]){ VALS[lang][lvl]={};
+    FIELDS[lang][lvl].forEach(f=>{
+      if(f.type==='mix3'){ VALS[lang][lvl].mixS=''; VALS[lang][lvl].mixM=''; VALS[lang][lvl].mixW=''; }
+      else VALS[lang][lvl][f.key] = f.value || (f.type==='select'? f.options[0] : '');
+    });
+  }
+}
+
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const curFields = () => FIELDS[STATE.lang][STATE.level];
+const curVals   = () => VALS[STATE.lang][STATE.level];
+const fieldByKey = k => curFields().find(f=>f.key===k);
+
+function mixAssemble(){
+  const v=curVals(); const s=(v.mixS||'').trim(), m=(v.mixM||'').trim(), w=(v.mixW||'').trim();
+  if(!s && !m && !w) return null;
+  const L = UI[STATE.lang].mixSubs;
+  return `${s||'__'}% ${L[0]} / ${m||'__'}% ${L[1]} / ${w||'__'}% ${L[2]}`;
+}
+function mixEmpty(){ const L=UI[STATE.lang].mixSubs; return `[${L[0]} / ${L[1]} / ${L[2]} %]`; }
+
+function tokenDisplay(key){
+  if(key==='mix'){ const v=mixAssemble(); return v? `<span class="fill">${esc(v)}</span>` : `<span class="fill empty">${esc(mixEmpty())}</span>`; }
+  const f=fieldByKey(key); const v=(curVals()[key]||'').trim();
+  if(v!=='') return `<span class="fill">${esc(v)}</span>`;
+  return `<span class="fill empty">[${esc(f? (f.copyLabel||f.label) : key)}]</span>`;
+}
+function renderPromptHTML(text){
+  return text.split(/(\{\{\w+\}\})/g).map(p=>{
+    const m=p.match(/^\{\{(\w+)\}\}$/); return m? tokenDisplay(m[1]) : esc(p);
+  }).join('');
+}
+function fillPlain(text){
+  return text.replace(/\{\{(\w+)\}\}/g,(_,k)=>{
+    if(k==='mix'){ const v=mixAssemble(); return v || mixEmpty(); }
+    const f=fieldByKey(k); const v=(curVals()[k]||'').trim();
+    return v!=='' ? v : '['+(f? (f.copyLabel||f.label) : k)+']';
+  });
+}
+
+function renderControls(){
+  const box=document.getElementById('controls'); box.innerHTML='';
+  curFields().forEach(f=>{
+    const wrap=document.createElement('div'); wrap.className='ctrl'+(f.wide?' wide':'');
+    const lab=document.createElement('label'); lab.textContent=f.label; wrap.appendChild(lab);
+    if(f.type==='mix3'){
+      const grp=document.createElement('div'); grp.className='mix3';
+      const subs=UI[STATE.lang].mixSubs;
+      [['mixS',subs[0]],['mixM',subs[1]],['mixW',subs[2]]].forEach(([k,sl])=>{
+        const cell=document.createElement('div'); cell.className='m';
+        const s=document.createElement('span'); s.className='sub'; s.textContent=sl+' %';
+        const inp=document.createElement('input'); inp.type='number'; inp.min='0'; inp.max='100'; inp.inputMode='numeric'; inp.placeholder='—'; inp.value=curVals()[k];
+        inp.addEventListener('input',()=>{ curVals()[k]=inp.value; renderPrompts(); });
+        cell.appendChild(s); cell.appendChild(inp); grp.appendChild(cell);
+      });
+      wrap.appendChild(grp); box.appendChild(wrap); return;
+    }
+    let el;
+    if(f.type==='select'){
+      el=document.createElement('select');
+      f.options.forEach(o=>{ const op=document.createElement('option'); op.value=o; op.textContent=o; el.appendChild(op); });
+      el.value=curVals()[f.key];
+      el.addEventListener('change',()=>{ curVals()[f.key]=el.value; renderPrompts(); });
+    } else {
+      el=document.createElement('input'); el.type='text'; el.className=f.cls||''; el.value=curVals()[f.key];
+      if(f.placeholder) el.placeholder=f.placeholder;
+      el.addEventListener('input',()=>{ curVals()[f.key]=el.value; renderPrompts(); });
+    }
+    wrap.appendChild(el); box.appendChild(wrap);
+  });
+}
+function renderPrompts(){
+  const d=DATA[STATE.lang][STATE.level];
+  document.getElementById('promptA').innerHTML=renderPromptHTML(d.promptA);
+  document.getElementById('promptB').innerHTML=renderPromptHTML(d.promptB);
+}
+
+function renderStatic(){
+  const ui=UI[STATE.lang], d=DATA[STATE.lang][STATE.level];
+  document.documentElement.lang = STATE.lang==='zh' ? 'zh-Hant-HK' : 'en';
+  document.title = ui.title;
+  document.getElementById('kicker').innerHTML = ui.kicker;
+  document.getElementById('h1').textContent = ui.h1;
+  document.getElementById('lede').innerHTML = ui.lede;
+  document.getElementById('btnPrimary').textContent = ui.primary;
+  document.getElementById('btnSecondary').textContent = ui.secondary;
+  document.getElementById('toggleHint').innerHTML = ui.hintPre+'<b>'+d.name+'</b>'+ui.hintSuf;
+  document.getElementById('setupHead').innerHTML = ui.setupHead;
+  document.getElementById('how').innerHTML = ui.how.map(s=>
+    `<div class="step"><div class="num">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+  document.getElementById('dqLabel').textContent = ui.dqLabel;
+  document.getElementById('dqText').textContent = ui.dqText;
+  document.getElementById('tagA').textContent = ui.tagA;
+  document.getElementById('titleA').textContent = ui.titleA;
+  document.getElementById('descA').textContent = d.descA;
+  document.getElementById('tagB').textContent = ui.tagB;
+  document.getElementById('titleB').textContent = ui.titleB;
+  document.getElementById('descB').textContent = d.descB;
+  document.getElementById('noteA').innerHTML = ui.noteA;
+  document.getElementById('noteB').innerHTML = ui.noteB;
+  document.getElementById('footer').innerHTML = ui.footer;
+  document.querySelectorAll('.copy').forEach(b=>{ if(!b.classList.contains('done')) b.querySelector('span').textContent = ui.copy; });
+}
+
+function renderAll(){ renderStatic(); renderControls(); renderPrompts(); movePills(); }
+
+/* ============ toggles ============ */
+const seg=document.getElementById('seg'), pill=document.getElementById('pill');
+const langseg=document.getElementById('langseg'), langpill=document.getElementById('langpill');
+function setPill(segEl,pillEl){ const a=segEl.querySelector('button.active'); if(a){ pillEl.style.width=a.offsetWidth+'px'; pillEl.style.transform=`translateX(${a.offsetLeft- (segEl===langseg?4:5)}px)`; } }
+function movePills(){ setPill(seg,pill); setPill(langseg,langpill); }
+
+seg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  seg.querySelectorAll('button').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  STATE.level=b.dataset.lvl; document.body.dataset.level=STATE.level; renderAll();
+}));
+langseg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  langseg.querySelectorAll('button').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  STATE.lang=b.dataset.lang; renderAll();
+}));
+
+/* ============ copy ============ */
+document.querySelectorAll('.copy').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    const txt=fillPlain(DATA[STATE.lang][STATE.level][btn.dataset.target]);
+    try{ await navigator.clipboard.writeText(txt); }
+    catch(e){ const t=document.createElement('textarea'); t.value=txt; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+    const span=btn.querySelector('span');
+    btn.classList.add('done'); span.textContent=UI[STATE.lang].copied;
+    setTimeout(()=>{ btn.classList.remove('done'); span.textContent=UI[STATE.lang].copy; },1500);
+  });
+});
+
+/* ============ init ============ */
+renderAll();
+window.addEventListener('load',movePills);
+window.addEventListener('resize',movePills);
+</script>
+</body>
+</html>
