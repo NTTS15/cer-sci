@@ -75,8 +75,8 @@
   .how p{font-size:13px;color:var(--muted);line-height:1.45}
 
   .dq{margin:26px 0 6px;background:var(--accent-soft);border-radius:14px;padding:16px 20px;border-left:4px solid var(--accent);transition:.3s}
-  .dq span{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-  body[data-level="secondary"] .dq span{color:#B97A2E}
+  .dq>span{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  body[data-level="secondary"] .dq>span{color:#B97A2E}
   .dq p{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink);margin-top:3px;line-height:1.4}
 
   section.prompts{padding:14px 0 10px}
@@ -209,15 +209,15 @@ const UI = {
     how:[["2","Upload your page","Open Gemini and upload the textbook worksheet you already use."],
          ["3","Copy Prompt A","It diagnoses the gaps and rebuilds the sheet to train inquiry. Read the before/after."],
          ["4","Copy Prompt B","It simulates your class on both versions and audits the sheet for weak spots."]],
-    dqLabel:"Worked example anchor",
-    dqText:"“We have a glass of muddy river water. How can we make it clean enough to be useful — and how do we know it worked?”",
+    dqLabel:"Your driving question",
+    dqText:"“{{topic}} — what's the claim, and how do we know?”",
     tagA:"Prompt A · Transform", titleA:"Upgrade my worksheet to train inquiry",
     tagB:"Prompt B · Simulate", titleB:"Test it on my class",
     noteA:`The <span style="background:var(--accent-soft);border-radius:4px;padding:0 4px;font-weight:600">highlighted</span> values come from your setup above. Keep the procedure and apparatus from your real lesson — this rebuilds the thinking, not the experiment.`,
     noteB:`The simulation reproduces the misconceptions you give it — treat it as a cheap first-pass stress test, not validation. The real test is your classroom.`,
     copy:"Copy", copied:"Copied!",
     mixSubs:["Stronger","Middle","Weaker"],
-    footer:`<b>Why this is curriculum-aligned.</b> Separating mixtures sits in Strand 2 “Matter, Energy &amp; Changes” at primary, and in Unit 5 “Earth &amp; Space” §5.4 (with Unit 8 §8.2) at junior secondary. We use Claim–Evidence–Reasoning at both levels to make reasoning visible — the secondary curriculum expects evidence-based scientific argumentation, and the primary curriculum's Science Inquiry Process asks for the same evidence-based explanation.<br><br>Built for the “From Cookbook to Inquiry” teacher sharing. Prompts are starting points — verify all AI output and keep the hands-on lab real (§2.5).`
+    footer:`<b>Why this is curriculum-aligned.</b> Both the primary and the junior-secondary (S1–3) science curricula rest on scientific inquiry and evidence-based explanation. We use Claim–Evidence–Reasoning at both levels to make that reasoning visible — the secondary curriculum expects evidence-based scientific argumentation, and the primary curriculum's Science Inquiry Process asks for the same. Works with any practical you upload.<br><br>Built for the “From Cookbook to Inquiry” teacher sharing. Prompts are starting points — verify all AI output and keep the hands-on lab real (§2.5).`
   },
   zh: {
     title:"從食譜到探究 — CER 提示套裝",
@@ -230,15 +230,15 @@ const UI = {
     how:[["2","上載你的頁面","開啟 Gemini，上載你正在使用的教科書工作紙。"],
          ["3","複製提示 A","它會診斷不足之處，並重建工作紙以訓練探究。閱讀「修改前／後」對照。"],
          ["4","複製提示 B","它會用你的班級模擬兩個版本，並審視工作紙的弱點。"]],
-    dqLabel:"示範主題",
-    dqText:"「我們有一杯混濁的河水。怎樣才能把它淨化到可用的程度——又怎樣知道是否成功？」",
+    dqLabel:"你的主導問題",
+    dqText:"「{{topic}}——主張是甚麼？我們又怎樣知道？」",
     tagA:"提示 A · 改造", titleA:"把工作紙升級以訓練探究",
     tagB:"提示 B · 模擬", titleB:"用我的班級測試它",
     noteA:`上方設定產生的數值會以<span style="background:var(--accent-soft);border-radius:4px;padding:0 4px;font-weight:600">高亮</span>顯示。請保留你實際課堂的步驟和儀器——這是重建「思考」，不是重建「實驗」。`,
     noteB:`模擬只會重現你提供的迷思概念——把它當作便宜的初步壓力測試，而非驗證。真正的測試是你的課堂。`,
     copy:"複製", copied:"已複製！",
     mixSubs:["較強","中等","較弱"],
-    footer:`<b>為何對應課程。</b>「分離混合物」在小學屬第二學習範疇「物質、能量與變化」；在初中屬第 5 單元「地球與太空」§5.4（並見第 8 單元 §8.2）。我們在兩個學階都以「主張—證據—推理」把推理顯現出來——中學課程要求以證據為本的科學論證，小學課程的「科學探究過程」同樣要求以證據為本的解釋。<br><br>為「從食譜到探究」教師分享而製作。提示只是起點——請核實所有 AI 輸出，並保持親手實驗（§2.5）。`
+    footer:`<b>為何對應課程。</b>小學及初中（中一至中三）科學課程都建基於科學探究和以證據為本的解釋。我們在兩個學階都以「主張—證據—推理」把推理顯現出來——中學課程要求以證據為本的科學論證，小學課程的「科學探究過程」同樣有此要求。適用於你上載的任何實驗。<br><br>為「從食譜到探究」教師分享而製作。提示只是起點——請核實所有 AI 輸出，並保持親手實驗（§2.5）。`
   }
 };
 
@@ -247,35 +247,35 @@ const FIELDS = {
   en:{
     primary:[
       {key:'grade',label:'Grade',type:'select',options:['P.5','P.6']},
-      {key:'medium',label:'Medium',type:'select',options:['English','Chinese']},
+      {key:'topic',label:'Topic / experiment',type:'text',cls:'wideinput',wide:true,placeholder:'e.g. osmosis in potato strips · factors affecting dissolving · is light needed for photosynthesis',copyLabel:'your topic'},
       {key:'minutes',label:'Lesson length (min)',type:'text',cls:'short',value:'40'},
       {key:'mix',label:'Class mix · for Prompt B',type:'mix3',wide:true,copyLabel:'stronger / middle / weaker %'},
-      {key:'misc',label:'Extra misconceptions (optional)',type:'text',cls:'wideinput',wide:true,placeholder:'e.g. “filtering makes the water safe to drink”',copyLabel:'add your own'},
+      {key:'reading',label:'Reading / English level · for Prompt B',type:'select',options:['Weak','Medium','Strong'],value:'Medium'},
+      {key:'misc',label:'Common misconceptions for your topic (optional)',type:'text',cls:'wideinput',wide:true,placeholder:'e.g. a common wrong idea your pupils have about this topic',copyLabel:'add your own'},
     ],
     secondary:[
       {key:'grade',label:'Grade',type:'select',options:['S1','S2']},
-      {key:'medium',label:'Medium',type:'select',options:['EMI','CMI']},
+      {key:'topic',label:'Topic / experiment',type:'text',cls:'wideinput',wide:true,placeholder:'e.g. rate of reaction vs temperature · osmosis · is light needed for photosynthesis',copyLabel:'your topic'},
       {key:'minutes',label:'Lesson length (min)',type:'text',cls:'short',value:'70'},
       {key:'mix',label:'Class mix · for Prompt B',type:'mix3',wide:true,copyLabel:'stronger / middle / weaker %'},
-      {key:'reading',label:'Reading / English level · for Prompt B',type:'text',cls:'wideinput',wide:true,placeholder:'e.g. can read simple sentences with support',copyLabel:'reading level'},
-      {key:'misc',label:'Extra misconceptions (optional)',type:'text',cls:'wideinput',wide:true,placeholder:'add your own',copyLabel:'add your own'},
+      {key:'reading',label:'Reading / English level · for Prompt B',type:'select',options:['Weak','Medium','Strong'],value:'Medium'},
+      {key:'misc',label:'Common misconceptions for your topic (optional)',type:'text',cls:'wideinput',wide:true,placeholder:'add your own',copyLabel:'add your own'},
     ]
   },
   zh:{
     primary:[
       {key:'grade',label:'年級',type:'select',options:['小五','小六']},
-      {key:'medium',label:'教學語言',type:'select',options:['英文','中文']},
+      {key:'topic',label:'課題／實驗',type:'text',cls:'wideinput',wide:true,placeholder:'例如：馬鈴薯條的滲透作用 · 影響溶解快慢的因素 · 光是否光合作用所需',copyLabel:'你的課題'},
       {key:'minutes',label:'課堂長度（分鐘）',type:'text',cls:'short',value:'40'},
       {key:'mix',label:'班級組成 · 用於提示 B',type:'mix3',wide:true,copyLabel:'較強／中等／較弱 %'},
-      {key:'misc',label:'其他常見迷思概念（可選）',type:'text',cls:'wideinput',wide:true,placeholder:'例如「過濾就能令水可以飲用」',copyLabel:'自行補充'},
+      {key:'misc',label:'你課題的常見迷思概念（可選）',type:'text',cls:'wideinput',wide:true,placeholder:'例如：學生對這課題常見的錯誤想法',copyLabel:'自行補充'},
     ],
     secondary:[
       {key:'grade',label:'年級',type:'select',options:['中一','中二']},
-      {key:'medium',label:'教學語言',type:'select',options:['EMI','CMI']},
+      {key:'topic',label:'課題／實驗',type:'text',cls:'wideinput',wide:true,placeholder:'例如：反應速率與溫度 · 滲透作用 · 光是否光合作用所需',copyLabel:'你的課題'},
       {key:'minutes',label:'課堂長度（分鐘）',type:'text',cls:'short',value:'70'},
       {key:'mix',label:'班級組成 · 用於提示 B',type:'mix3',wide:true,copyLabel:'較強／中等／較弱 %'},
-      {key:'reading',label:'閱讀／英文水平 · 用於提示 B',type:'text',cls:'wideinput',wide:true,placeholder:'例如「能在支援下閱讀簡單句子」',copyLabel:'閱讀水平'},
-      {key:'misc',label:'其他常見迷思概念（可選）',type:'text',cls:'wideinput',wide:true,placeholder:'自行補充',copyLabel:'自行補充'},
+      {key:'misc',label:'你課題的常見迷思概念（可選）',type:'text',cls:'wideinput',wide:true,placeholder:'自行補充',copyLabel:'自行補充'},
     ]
   }
 };
@@ -294,6 +294,8 @@ I have uploaded my CURRENT textbook worksheet/page. Do NOT replace it with a bra
 
 MY CLASS: {{grade}} · {{medium}} medium · lesson {{minutes}} min.
 
+The worksheet is about {{topic}}.
+
 Keep the FULL inquiry shape — most textbook sheets only do the middle step (follow procedure, record data) and skip the thinking before and after:
 • PRE-LAB — turn any pre-printed conclusion into a question the pupil answers, and ask for a prediction ("I think ___ because ___").
 • DURING-LAB — keep the original procedure; pupils collect and record their own evidence; add a quick "is this enough to be sure?" check.
@@ -305,13 +307,13 @@ Keep the FULL inquiry shape — most textbook sheets only do the middle step (fo
 
 DESIGN RULES — follow these exactly:
 1. THE "WHY" MUST BE WRITTEN, NOT GUESSED. The reasoning (WHY — using what I know, and the reply to the classmate) must be answered in the pupil's OWN words or drawing — NEVER a circle / pick-one choice. Word banks and fill-in-one-word are allowed for the claim and evidence only, never for the reasoning.
-2. NO FORCED VARIABLES. Don't add "independent / dependent variable" language unless pupils genuinely change one thing and compare. A simple before-and-after of one process is not a fair test — just use "what we look at" and "what we keep the same".
-3. EVIDENCE MUST FIT THE QUESTION. Only record/measure things that help answer the question. No number that doesn't matter to the conclusion.
+2. KEEP VARIABLES SIMPLE. If the lab compares two things, name simply what we change and what we keep the same; at this level don't use the formal terms "independent / dependent variable".
+3. EVIDENCE MUST FIT THE QUESTION. Only record what helps answer the question; drop anything that doesn't bear on the conclusion.
 4. CHECK CONSISTENCY. Any rating scale or picture must define every option a pupil could choose, and no word may appear in BOTH a word bank and a circle-choice.
-5. SAFE. If any step uses heat, chemicals or sharp tools, write clear safety instructions and make risky steps (e.g. heating) a teacher demonstration, not pupils by hand.
+5. SAFE. If any step uses heat, chemicals or sharp tools, write clear safety instructions and make risky steps a teacher demonstration, not pupils by hand.
 6. KEEP IT SHORT. Simple language, large answer spaces, few new words (define each); it must fit {{minutes}} min — tell me what to DROP if it doesn't.
 
-COGNITIVE CEILING: pupils match ONE method to ONE problem; evidence is what they can SEE; no calculations.
+COGNITIVE CEILING: pupils match ONE idea or method to ONE question; evidence is what they can SEE; no calculations.
 
 STEP 1 — DIAGNOSE the uploaded sheet. In a short table, mark where it is cognitively flat using these 5 tells and name the missing piece: (1) conclusion pre-printed / no claim to make; (2) only recall or labelling; (3) data pre-shaped, no "is this enough?" check; (4) no reasoning ("why") step; (5) nothing to predict or argue.
 
@@ -325,7 +327,7 @@ Then ask me what to adjust.`,
     promptB:
 `You simulate a real Hong Kong upper-primary science class to test whether a worksheet upgrade actually trains scientific inquiry better.
 
-MY CLASS: {{grade}} · {{medium}} medium · class mix: {{mix}}. Writing level: short sentences; weaker pupils write 2–4 words. Common mistakes here: "the water looks clear so it is clean / safe to drink"; gives a conclusion but NO evidence; the "why" just repeats the conclusion. {{misc}}
+MY CLASS: {{grade}} · {{medium}} medium · class mix: {{mix}}. Reading / English level: {{reading}}. The worksheet is about {{topic}}. Writing level: short sentences; weaker pupils write 2–4 words. Common patterns: gives a result but NO evidence; the "why" just repeats the result; uses what something looks like instead of a proper test as evidence. {{misc}}
 
 I will paste the ORIGINAL worksheet and the UPGRADED worksheet.
 1. SIMULATE three pupils (stronger / middle / weaker) answering the prediction, evidence and CER (claim–evidence–reasoning) items on BOTH versions. Show the real mistakes above — weaker pupils may leave the "why" blank. Do NOT write perfect answers.
@@ -348,16 +350,18 @@ I have uploaded my CURRENT textbook worksheet/page. Do NOT replace it with a bra
 
 MY CLASS: {{grade}} · {{medium}} · lesson {{minutes}} min · mixed ability.
 
+The worksheet is about {{topic}}.
+
 CER: Claim answers the question; Evidence = qualitative observations or quantitative data; Reasoning = a scientific-principle justification of why the evidence supports the claim.
 
 DESIGN RULES — follow these exactly:
 1. THE REASONING MUST BE WRITTEN, NOT GUESSED. The Reasoning step, and the reply to the counter-claim, must be answered in the student's OWN words — NEVER circle-one / multiple-choice. Fill-in-the-blank and word banks are allowed for the Claim and Evidence only, never for the Reasoning. The most important "why" must be a full sentence the student writes.
 2. INVESTIGATION TYPE FIRST. Only use "independent / dependent / controlled variable" language if the practical genuinely changes one factor across two or more conditions (a fair test). A single before-and-after of ONE process is NOT a fair test — do not invent an independent variable; frame it as an evaluative investigation ("what we observe / what we measure / what we keep the same"). If real variables would make it stronger, PROPOSE redesigning it into a true comparison and flag this to me — don't silently force it.
-3. EVIDENCE MUST EARN ITS PLACE. Every observation or measurement must help answer the driving question. Do NOT add a quantitative measure that doesn't bear on the claim (e.g. timing filtration speed when the question is about purity). If a number doesn't serve the question, drop it or state plainly what it does and does NOT tell us.
+3. EVIDENCE MUST EARN ITS PLACE. Every observation or measurement must help answer the driving question. Do NOT add a quantitative measure that doesn't bear on the claim. If a number doesn't serve the question, drop it or state plainly what it does and does NOT tell us.
 4. LOOP BACK THE PREDICTION. If the pre-lab asks for a prediction, the post-lab MUST ask "was your prediction right?" so the prediction does real inquiry work.
-5. CONSISTENCY & SAFETY. A rating scale must define every value a student could pick; a counter-claim must be answerable from the data on the sheet. If any added step uses heat, chemicals or sharp tools, give explicit safety instructions and make risky steps (e.g. heating glass) a teacher demonstration, not students by hand.
+5. CONSISTENCY & SAFETY. A rating scale must define every value a student could pick; a counter-claim must be answerable from the data on the sheet. If any added step uses heat, chemicals or sharp tools, give explicit safety instructions and make risky steps a teacher demonstration, not students by hand.
 
-COGNITIVE CEILING: students follow/plan a method, collect qualitative (and quantitative only where it serves the question) evidence, and reason about a method's LIMIT (e.g. filtration removes insoluble solids but NOT dissolved salt → distillation). Link where relevant to Unit 5 §5.4 and Unit 8 §8.2 (filtration as a physical change).
+COGNITIVE CEILING: students follow/plan a method, collect qualitative (and quantitative only where it serves the question) evidence, and reason about a method's limits and why a control or comparison is what lets them attribute the result to the factor under test. Link where relevant to the topic's learning objectives in your curriculum.
 
 STEP 1 — DIAGNOSE the uploaded sheet. In a table, mark where it is cognitively flat using these 5 tells: (1) conclusion pre-printed / no claim to make; (2) only recall or labelling; (3) data pre-shaped, no sufficiency judgement; (4) no reasoning step; (5) nothing to argue about. Name the missing CER element for each.
 
@@ -371,7 +375,7 @@ Then ask me what to adjust.`,
     promptB:
 `You simulate a real Hong Kong junior-secondary science class to test whether a worksheet upgrade actually trains scientific inquiry.
 
-MY CLASS: {{grade}} · {{medium}} · class mix: {{mix}}. Reading / English level: {{reading}}. Known misconceptions here: "filtration removes dissolved salt / makes water pure"; "clear water = clean = drinkable"; citing "it looks clear" as sufficient evidence with no measurement; reasoning that restates the claim instead of linking pore size to particle size. {{misc}}
+MY CLASS: {{grade}} · {{medium}} · class mix: {{mix}}. Reading / English level: {{reading}}. The worksheet is about {{topic}}. Common patterns to expect: vague claims with no evidence; reasoning that restates the claim instead of giving a scientific principle; using how something looks instead of a measurement as evidence. {{misc}}
 
 I will paste the ORIGINAL worksheet and the UPGRADED worksheet.
 1. SIMULATE three students (higher / middle / lower) answering the pre-lab, data and CER items on BOTH versions. Show the real errors above — vague claims, missing reasoning, language slips. Do NOT idealise.
@@ -383,7 +387,7 @@ I will paste the ORIGINAL worksheet and the UPGRADED worksheet.
    • a measurement that doesn't help answer the driving question;
    • a prediction that is never checked again after the experiment;
    • a rating scale or reference card that is internally inconsistent (e.g. a missing value);
-   • an unsafe step (e.g. students heating glass by hand);
+   • an unsafe step;
    • more content than the lesson time allows.
 5. RECOMMEND one concrete edit per breakdown or fault.
 Always end: "Which fixes shall I apply?"
@@ -403,6 +407,8 @@ Be specific and unflattering. Finding weaknesses is the point.`
 
 我的班級：{{grade}} · 以{{medium}}授課 · 課堂 {{minutes}} 分鐘。
 
+本工作紙的課題是{{topic}}。
+
 保留「完整」的探究流程——大部分教科書工作紙只做中間一步（跟着步驟、記錄數據），而略去前後的思考：
 • 實驗前——把任何預先寫好的結論改成一個讓學生回答的問題，並要求作出預測（「我認為＿＿，因為＿＿」）。
 • 實驗中——保留原有步驟；學生自行搜集並記錄證據；加入一個快速的「這些證據足夠嗎？」檢查。
@@ -414,13 +420,13 @@ Be specific and unflattering. Finding weaknesses is the point.`
 
 設計規則——請嚴格遵守：
 1. 「為甚麼」必須由學生書寫，不能靠猜。推理部分（「為甚麼——用我所知道的」，以及回應同學的部分）必須由學生用「自己的文字或圖畫」作答——「絕不」用圈出／選擇形式。詞庫和填一個字只可用於主張和證據，絕不用於推理。
-2. 不要硬加變項。除非學生真的改變某一項並作比較，否則不要加入「自變項／應變項」的字眼。單一過程的「前後對比」並不是公平測試——只需用「我們觀察甚麼」和「我們保持不變的是甚麼」。
-3. 證據要切合問題。只讓學生記錄／量度有助回答問題的東西。不要加入與結論無關的數字。
+2. 變項要簡單。若實驗有比較，只需寫明「我們改變甚麼」和「我們保持不變的是甚麼」；這個程度不要用「自變項／應變項」這些正式名稱。
+3. 證據要切合問題。只記錄有助回答問題的東西；與結論無關的一律刪去。
 4. 檢查一致性。任何評分等級或圖示都必須涵蓋學生可能選的每一個選項；同一個詞不可同時出現在詞庫和圈選題中。
-5. 安全。若任何步驟涉及加熱、化學品或利器，請寫出清晰的安全指示，並把有風險的步驟（例如加熱）設為教師示範，而非由學生親手進行。
+5. 安全。若任何步驟涉及加熱、化學品或利器，請寫出清晰的安全指示，並把有風險的步驟設為教師示範，而非由學生親手進行。
 6. 保持簡短。淺白的語言、足夠的作答空間、少量新詞（每個都要解釋）；而且必須能在 {{minutes}} 分鐘內完成——若不能，請告訴我應刪減甚麼。
 
-認知上限：學生把「一種方法」對應「一個問題」；證據是他們能「看見」的；不涉及計算。
+認知上限：學生把「一個想法或方法」對應「一個問題」；證據是他們能「看見」的；不涉及計算。
 
 步驟一——對照探究流程「診斷」上載的工作紙。用一個簡短表格指出它在哪裡思考不足，並指出欠缺了哪一部分：(1) 結論已預先寫好／沒有主張可作；(2) 只有背誦或標籤；(3) 數據欄已預設好，沒有「這些足夠嗎？」的判斷；(4) 沒有推理（「為甚麼」）一步；(5) 沒有可預測或可討論的地方。
 
@@ -434,7 +440,7 @@ Be specific and unflattering. Finding weaknesses is the point.`
     promptB:
 `你要模擬一個真實的香港高小科學課堂，以測試工作紙升級後是否真的能更好地訓練科學探究。
 
-我的班級：{{grade}} · 以{{medium}}授課 · 班級組成：{{mix}}。書寫水平：短句；較弱的學生只寫 2–4 個字。這裏常見的錯誤：「水看起來清就代表乾淨／可以飲用」；給了結論卻「沒有」證據；「為甚麼」只是重複結論。{{misc}}
+我的班級：{{grade}} · 以{{medium}}授課 · 班級組成：{{mix}}。本工作紙的課題是{{topic}}。書寫水平：短句；較弱的學生只寫 2–4 個字。常見模式：給了結果卻「沒有」證據；「為甚麼」只是重複結果；用「看起來怎樣」而非正式測試作證據。{{misc}}
 
 我會貼上「原本」的工作紙和「升級後」的工作紙。
 1. 模擬三位學生（較強／中等／較弱）在「兩個版本」上回答預測、證據和 CER（主張—證據—推理）題目。要呈現上述真實錯誤——較弱的學生可能把「為甚麼」留空。「不要」寫出完美答案。
@@ -457,16 +463,18 @@ Be specific and unflattering. Finding weaknesses is the point.`
 
 我的班級：{{grade}} · {{medium}} · 課堂 {{minutes}} 分鐘 · 能力混合。
 
+本工作紙的課題是{{topic}}。
+
 「主張—證據—推理」（CER）：主張＝回答問題的句子；證據＝定性觀察或定量數據；推理＝以科學原理說明證據為何支持該主張。
 
 設計規則——請嚴格遵守：
 1. 推理必須由學生書寫，不能靠猜。推理部分以及回應反方主張的部分，必須由學生用「自己的文字」作答——「絕不」用圈一個／選擇形式。填空和詞庫只可用於主張和證據，絕不用於推理。最重要的那個「為甚麼」必須是學生親自寫出的完整句子。
 2. 先判斷探究類型。只有當實驗真的在兩個或以上條件下改變「一個」因素（公平測試）時，才使用「自變項／應變項／控制變項」的字眼。單一過程的「前後對比」並「不是」公平測試——不要硬加自變項；應把它定為評估式探究（「我們觀察甚麼／量度甚麼／保持甚麼不變」）。若加入真正的變項能令它更完整，請「建議」把它重新設計成真正的比較並告訴我——不要不聲不響地硬加。
-3. 證據必須切合用途。每一項觀察或量度都必須有助回答主導問題。「不要」加入與主張無關的定量量度（例如問題是關於水的純淨度，卻去量度過濾速度的時間）。若某個數字對問題沒有幫助，就刪去，或清楚說明它說明了甚麼、不能說明甚麼。
+3. 證據必須切合用途。每一項觀察或量度都必須有助回答主導問題。「不要」加入與主張無關的定量量度。若某個數字對問題沒有幫助，就刪去，或清楚說明它說明了甚麼、不能說明甚麼。
 4. 讓預測前後呼應。若實驗前要求學生作預測，實驗後就「必須」問「你的預測對嗎？」，使預測發揮真正的探究作用。
-5. 一致性與安全。評分等級必須涵蓋學生可能選的每一個數值；反方主張必須可用工作紙上的數據回應。若任何加入的步驟涉及加熱、化學品或利器，請給出清晰的安全指示，並把有風險的步驟（例如加熱玻璃器皿）設為教師示範，而非由學生親手進行。
+5. 一致性與安全。評分等級必須涵蓋學生可能選的每一個數值；反方主張必須可用工作紙上的數據回應。若任何加入的步驟涉及加熱、化學品或利器，請給出清晰的安全指示，並把有風險的步驟設為教師示範，而非由學生親手進行。
 
-認知上限：學生跟隨或設計一個方法，搜集定性證據（只有在有助回答問題時才加入定量），並就方法的「限制」推理（例如過濾能除去不溶固體，但「不能」除去溶解的鹽→需用蒸餾）。在合適處連繫第 5 單元 §5.4 及第 8 單元 §8.2（過濾屬物理變化）。
+認知上限：學生跟隨或設計一個方法，搜集定性證據（只有在有助回答問題時才加入定量），並就方法的限制，以及為何需要對照組或比較組才能把結果歸因於所研究的因素作推理。在合適處連繫貴課程中有關該課題的學習目標。
 
 步驟一——「診斷」上載的工作紙。用一個表格，按以下 5 個徵兆指出它在哪裡思考不足：(1) 結論已預先寫好／沒有主張可作；(2) 只有背誦或標籤；(3) 數據已預設好，沒有充分性的判斷；(4) 沒有推理一步；(5) 沒有可討論的地方。並為每項指出欠缺了 CER 的哪一部分。
 
@@ -480,7 +488,7 @@ Be specific and unflattering. Finding weaknesses is the point.`
     promptB:
 `你要模擬一個真實的香港初中科學課堂，以測試工作紙升級後是否真的能訓練科學探究。
 
-我的班級：{{grade}} · {{medium}} · 班級組成：{{mix}}。閱讀／英文水平：{{reading}}。這裏常見的迷思概念：「過濾能除去溶解的鹽／使水變純」；「水清＝乾淨＝可飲用」；以「看起來很清」當作足夠證據而沒有量度；推理只是重複主張，而沒有把孔隙大小與粒子大小連繫起來。{{misc}}
+我的班級：{{grade}} · {{medium}} · 班級組成：{{mix}}。本工作紙的課題是{{topic}}。預期常見模式：含糊的主張、沒有證據；推理只重複主張而沒有給出科學原理；用「看起來怎樣」而非量度作證據。{{misc}}
 
 我會貼上「原本」的工作紙和「升級後」的工作紙。
 1. 模擬三位學生（較強／中等／較弱）在「兩個版本」上回答實驗前、數據和 CER 題目。要呈現上述真實錯誤——含糊的主張、欠缺的推理、語言上的失誤。「不要」美化。
@@ -492,7 +500,7 @@ Be specific and unflattering. Finding weaknesses is the point.`
    • 對回答主導問題沒有幫助的量度；
    • 實驗後從未再檢視的預測；
    • 內部不一致的評分等級或參考卡（例如漏了某個數值）；
-   • 不安全的步驟（例如學生親手加熱玻璃器皿）；
+   • 不安全的步驟；
    • 超出課堂時間的內容。
 5. 每個問題或缺失，建議一項具體修改。
 最後必定以這句作結：「我應採用哪些修改？」
@@ -513,6 +521,7 @@ for(const lang in FIELDS){ VALS[lang]={};
     });
   }
 }
+['primary','secondary'].forEach(lvl=>{ VALS.en[lvl].medium='English'; VALS.zh[lvl].medium='中文'; });
 
 const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const curFields = () => FIELDS[STATE.lang][STATE.level];
@@ -581,6 +590,7 @@ function renderPrompts(){
   const d=DATA[STATE.lang][STATE.level];
   document.getElementById('promptA').innerHTML=renderPromptHTML(d.promptA);
   document.getElementById('promptB').innerHTML=renderPromptHTML(d.promptB);
+  document.getElementById('dqText').innerHTML=renderPromptHTML(UI[STATE.lang].dqText);
 }
 
 function renderStatic(){
@@ -597,7 +607,7 @@ function renderStatic(){
   document.getElementById('how').innerHTML = ui.how.map(s=>
     `<div class="step"><div class="num">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
   document.getElementById('dqLabel').textContent = ui.dqLabel;
-  document.getElementById('dqText').textContent = ui.dqText;
+  document.getElementById('dqText').innerHTML = renderPromptHTML(ui.dqText);
   document.getElementById('tagA').textContent = ui.tagA;
   document.getElementById('titleA').textContent = ui.titleA;
   document.getElementById('descA').textContent = d.descA;
